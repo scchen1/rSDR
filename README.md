@@ -4,4 +4,4 @@
    devtools::install_local(path='yourpath/rSDR-main.zip')
 
    library(rSDR)
-3. rSDR vignette can be downloaded from https://github.com/scchen1/rSDR_html/
+3. rSDR vignette can be viewed in inst/doc/rSDR_vignette.html

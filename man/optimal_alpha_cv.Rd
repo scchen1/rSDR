@@ -7,13 +7,13 @@
 optimal_alpha_cv(alpha.v,X,Y,d,kfolds=10,maxiter=1000,tol=1e-7)
 }
 \arguments{
-\item{alpha.v}{user-supplied alpha sequence, for example, alpha.v=seq(0.3, 0.7, by=0.2).}
+\item{alpha.v}{user-supplied alpha sequence. The default is alpha.v=c(0.3,0.4,0.5,0.6,0.7).}
 
 \item{X}{an \eqn{n \times p} numeric matrix, where \eqn{n} is the number of observations and \eqn{p} is the number of variable.}
 
 \item{Y}{an \eqn{n \times k} numeric response matrix, where \eqn{k (\geq 1)} is the number of response variables.}
 
-\item{d}{the number of reduced dimension.}
+\item{d}{the number of reduced dimension. The default is d=3.}
 
 \item{kfolds}{the number of folds - default is 10.}
 
@@ -25,9 +25,9 @@ optimal_alpha_cv(alpha.v,X,Y,d,kfolds=10,maxiter=1000,tol=1e-7)
 An object of class "optimal_alpha_cv" is returned. The returned value contains the following components:
 \describe{
 \item{opt.alpha}{value of alpha that gives minimum f_test.meam.}
-\item{f_test.mean}{The mean of cost function by the alpha sequence - a vector of length length(alpha.v).}
-\item{f_test.sd}{The standard deviation of cost function by the alpha sequence - a vector of length length(alpha.v).}
-\item{f_test}{A kfolds \eqn{\times} length(alpha.v) matrix.}
+\item{f_test.mean}{The mean of cost value by the alpha sequence - a vector of length length(alpha.v).}
+\item{f_test.sd}{The standard deviation of cost value by the alpha sequence - a vector of length length(alpha.v).}
+\item{f_test}{A kfolds \eqn{\times} length(alpha.v) matrix. The cost value for each fold at a given alpha.}
 \item{d}{The value of d as passed to optimal_alpha_cv.}
 \item{kfolds}{The value of kfolds as passed to optimal_alpha_cv.}
 }
