@@ -30,6 +30,8 @@
 #' Y<-ifelse(ionosphere[,34]=='b',0,1)
 #' Y<-matrix(Y,length(Y),1)
 #' set.seed(2435)
+#' # plan(multisession) will launch parallel workers running in the background to save running time. To shut down background workers launched this way, call plan(sequential)
+#' plan("multisession")
 #' opt_results<-optimal_alpha_boot(alpha.v=seq(0.2,0.7,by=0.1),X=X,Y=Y,d=30,R=10)
 #' opt_results
 optimal_alpha_boot<-function(alpha.v=c(0.2,0.3,0.5,0.6, 0.7),X,Y,d=3,R=30,maxiter=1000,tol=1e-7){
