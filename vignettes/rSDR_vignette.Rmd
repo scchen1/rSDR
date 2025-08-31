@@ -42,13 +42,10 @@ library(rSDR)
 
 This radar data was collected by a system in Goose Bay, Labrador, from UCI machine learning repository (https://archive.ics.uci.edu/dataset/52/ionosphere). V1 to V34 are predictors where V2 is a constant value, all zeros, which is discarded.  The total number of predictors are 33. Radar returns is a binary outcome. 
 
-<!-- The ‘bad’ class is considered as outliers class and the ‘good’ class is considered as inliers. -->
 
 The data will include a response variable `Y` with nx1 matrix and predictors `X` with nxp matrix, where n is the number of observation and p is the number of variable.
 
-<!-- #read data again -->
-<!-- #https://archive.ics.uci.edu/dataset/52/ionosphere -->
-<!-- #https://www.r-bloggers.com/2021/05/principal-component-analysis-pca-in-r/ -->
+
 ```{r , eval=FALSE}
 #Import fdm2id package: Data Mining and R Programming for Beginners.
 library(fdm2id) 
@@ -74,10 +71,23 @@ ionosphere$V35<-factor(ionosphere$V35,levels=c('b','g'),labels=c('Bad','Good'))
      + projected_data: This projects X onto the estimated SDR directions (X %*% beta), the projected matrix (data) n x d.
      + f_value: the optimal cost function
 
+## 2-dimensional reduction
+```{r}
+set.seed(2435)
+sdr_result<-rSDR(X=X, Y=Y, d=2, alpha=0.3,maxiter=1000,tol=1e-7)
+sdr_result
+```
+
+```{r}
+#Plot for 2-dimensional reduction using rSDR
+plot_rSDR(projected_data=sdr_result$projected_data,Y=ionosphere$V35,Y.name='group',colors=c("#374E55FF", "#DF8F44FF"))
+```
+
+## 3-dimensional reduction
 
 ```{r, echo=TRUE}
 set.seed(2435)
-sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.1,maxiter=1000,tol=1e-7)
+sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.3,maxiter=1000,tol=1e-7)
 sdr_result
 ```
 
@@ -133,3 +143,14 @@ plot_alpha(opt_results=opt_results)
 
 ```
 
+## Conclusion
+
+This document tested the core functionality of the `rSDR` package, including:
+
+- Performing Robust Sufficient Dimension Reduction with `rSDR`.
+
+- Selecting the optimal alpha using cross-validation (`optimal_alpha_cv`) and bootstrap (`optimal_alpha_boot`).
+
+- Visualizing the results with `plot_alpha`, and `plot_rSDR`.
+
+The package successfully processes the ionosphere dataset, optimizes the alpha parameter, and produces meaningful visualizations of the reduced dimensions.
