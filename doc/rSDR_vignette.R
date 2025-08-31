@@ -18,10 +18,19 @@ library(future.apply) #parallel
 library(fdm2id) #ionosphere dataset
 
 ## ----echo=TRUE----------------------------------------------------------------
+if (!requireNamespace("devtools", quietly = TRUE)){   install.packages("devtools")
+}
+
 # Load rSDR package
 if (!requireNamespace("rSDR", quietly = TRUE)) {
-  install.packages("rSDR")
+  devtools::install_github("scchen1/rSDR")
+  # or
+  
+  #a local zip file (`rSDR-main.zip`) downloaded from GitHub
+  #devtools::install_local(path='yourpath/rSDR-main.zip')
 }
+
+
 library(rSDR)
 
 ## ----eval=FALSE---------------------------------------------------------------
@@ -38,9 +47,18 @@ Y<-matrix(Y,length(Y),1)
 
 ionosphere$V35<-factor(ionosphere$V35,levels=c('b','g'),labels=c('Bad','Good'))
 
+## -----------------------------------------------------------------------------
+set.seed(2435)
+sdr_result<-rSDR(X=X, Y=Y, d=2, alpha=0.3,maxiter=1000,tol=1e-7)
+sdr_result
+
+## -----------------------------------------------------------------------------
+#Plot for 2-dimensional reduction using rSDR
+plot_rSDR(projected_data=sdr_result$projected_data,Y=ionosphere$V35,Y.name='group',colors=c("#374E55FF", "#DF8F44FF"))
+
 ## ----echo=TRUE----------------------------------------------------------------
 set.seed(2435)
-sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.1,maxiter=1000,tol=1e-7)
+sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.3,maxiter=1000,tol=1e-7)
 sdr_result
 
 ## ----echo=TRUE,fig.height=3,fig.width=4, fig.cap='Plot for 3-dimensional reduction using rSDR'----

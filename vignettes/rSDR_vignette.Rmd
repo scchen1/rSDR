@@ -15,6 +15,17 @@ knitr::opts_chunk$set(
 )
 ```
 
+
+
+# Testing the rSDR Package
+
+This R Markdown document demonstrates the usage of the `rSDR` package for Robust Sufficient Dimension Reduction. The package is installed directly from either (1) devtools::install_github("scchen1/rSDR") or (2) a local zip file (`rSDR-main.zip`) downloaded from GitHub (https://github.com/scchen1/rSDR) to avoid dependency issues with `devtools` and the `later` package. We test its core functionality using the `ionosphere` dataset, including cross-validation, bootstrap methods for optimal alpha selection, and visualization of results.
+
+## Setup
+
+First, we ensure all CRAN dependencies are installed. Then, we install the `rSDR` package from the local `rSDR-main.zip` file, which should be placed in the same directory as this R Markdown file. Download the zip file from https://github.com/scchen1/rSDR by clicking the green "Code" button and selecting "Download ZIP".
+
+
 ```{r setup, include=FALSE, echo=FALSE}
 #Load packages inside the vignette
 #In the first chunk (often named “setup”)
@@ -29,14 +40,23 @@ library(future.apply) #parallel
 library(fdm2id) #ionosphere dataset
 ```
 
+
 ```{r, echo=TRUE}
+if (!requireNamespace("devtools", quietly = TRUE)){   install.packages("devtools")
+}
+
 # Load rSDR package
 if (!requireNamespace("rSDR", quietly = TRUE)) {
-  install.packages("rSDR")
+  devtools::install_github("scchen1/rSDR")
+  # or
+  
+  #a local zip file (`rSDR-main.zip`) downloaded from GitHub
+  #devtools::install_local(path='yourpath/rSDR-main.zip')
 }
+
+
 library(rSDR)
 ```
-
 
 # Ionosphere data
 
@@ -143,7 +163,7 @@ plot_alpha(opt_results=opt_results)
 
 ```
 
-## Conclusion
+# Conclusion
 
 This document tested the core functionality of the `rSDR` package, including:
 
