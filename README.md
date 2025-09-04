@@ -22,4 +22,4 @@ Option 2. Download the zip file and install the rSDR package
    
    library(rSDR)
 
-rSDR vignette can be viewed in inst/doc/rSDR_vignette.html
+rSDR vignette can be viewed at https://htmlpreview.github.io/?https://github.com/scchen1/rSDR/blob/main/doc/rSDR_vignette.html
