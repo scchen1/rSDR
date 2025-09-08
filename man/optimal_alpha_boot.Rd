@@ -37,6 +37,8 @@ Perform R bootstrap replications of the cost function in rSDR method and return 
 }
 \examples{
 \dontrun{
+library(ManifoldOptim)
+library(rSDR)
 library(future)
 library(future.apply)
 utils::data("ionosphere", package = "fdm2id")

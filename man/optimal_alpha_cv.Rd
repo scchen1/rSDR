@@ -37,6 +37,8 @@ Performs k-folds cross-validation for rSDR method and returns the corresponding 
 }
 \examples{
 \dontrun{
+library(ManifoldOptim)
+library(rSDR)
 library(future)
 library(future.apply)
 utils::data("ionosphere", package = "fdm2id")

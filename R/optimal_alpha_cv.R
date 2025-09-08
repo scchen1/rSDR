@@ -28,6 +28,8 @@
 #'
 #' @examples
 #' \dontrun{
+#' library(ManifoldOptim)
+#' library(rSDR)
 #' library(future)
 #' library(future.apply)
 #' utils::data("ionosphere", package = "fdm2id")

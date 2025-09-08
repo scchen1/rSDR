@@ -20,6 +20,8 @@ Function for plotting of projected_data from rSDR results.
 }
 \examples{
 \dontrun{
+library(ManifoldOptim)
+library(rSDR)
 utils::data("ionosphere", package = "fdm2id")
 X<-as.matrix(ionosphere[,c(1:33)])
 Y<-ifelse(ionosphere[,34]=='b',0,1)
