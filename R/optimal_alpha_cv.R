@@ -33,7 +33,7 @@
 #' library(future)
 #' library(future.apply)
 #' utils::data("ionosphere", package = "fdm2id")
-#' #' X<-as.matrix(ionosphere[,c(1:33)])
+#' X<-as.matrix(ionosphere[,c(1:33)])
 #' Y<-ifelse(ionosphere[,34]=='b',0,1)
 #' Y<-matrix(Y,length(Y),1)
 #' set.seed(2435)
