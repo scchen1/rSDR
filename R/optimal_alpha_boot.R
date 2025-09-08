@@ -23,17 +23,25 @@
 #'
 #' @export
 #'
+#' @importFrom future plan
+#' @importFrom future.apply future_sapply future_lapply
+#'
 #' @examples
-#' library(fdm2id) #ionosphere data
-#' data(ionosphere)
+#' \dontrun{
+#' library(future)
+#' library(future.apply)
+#' utils::data("ionosphere", package = "fdm2id")
 #' X<-as.matrix(ionosphere[,c(1:33)])
 #' Y<-ifelse(ionosphere[,34]=='b',0,1)
 #' Y<-matrix(Y,length(Y),1)
 #' set.seed(2435)
-#' # plan(multisession) will launch parallel workers running in the background to save running time. To shut down background workers launched this way, call plan(sequential)
-#' plan("multisession")
+#' # plan(multisession) will launch parallel workers running in the background
+#' # to save running time. To shut down background workers launched this way,
+#' # call plan(sequential)
+#' future::plan("multisession")
 #' opt_results<-optimal_alpha_boot(alpha.v=seq(0.2,0.7,by=0.1),X=X,Y=Y,d=30,R=10)
 #' opt_results
+#' }
 optimal_alpha_boot<-function(alpha.v=c(0.2,0.3,0.5,0.6, 0.7),X,Y,d=3,R=30,maxiter=1000,tol=1e-7){
   # ---- Setup & input hygiene ----
   if (is.matrix(X)==FALSE) stop("X must be a matrix.")
@@ -51,7 +59,7 @@ optimal_alpha_boot<-function(alpha.v=c(0.2,0.3,0.5,0.6, 0.7),X,Y,d=3,R=30,maxite
     X_test<-X[-j,]
     Y_test<-as.matrix(Y[-j,],n,1)
 
-    out<-future_sapply(alpha.v,
+    out<-future.apply::future_sapply(alpha.v,
                        function(a,...) {
                          f_opt_testing(a,d=d,X_train=X_train,Y_train=Y_train,
                                        X_test=X_test,Y_test=Y_test,maxiter=maxiter,tol=tol)
@@ -62,7 +70,7 @@ optimal_alpha_boot<-function(alpha.v=c(0.2,0.3,0.5,0.6, 0.7),X,Y,d=3,R=30,maxite
     out
   }
 
-  res_list<-future_lapply(seq_len(R),
+  res_list<-future.apply::future_lapply(seq_len(R),
                           function(i,...){
                             boot_worker(i,...)
                           },
@@ -70,11 +78,11 @@ optimal_alpha_boot<-function(alpha.v=c(0.2,0.3,0.5,0.6, 0.7),X,Y,d=3,R=30,maxite
                           future.packages=c('ManifoldOptim','Rcpp')
   )
 
-  f_test.matrix <- do.call(rbind, res_list)
+  f_test.matrix <- base::do.call(rbind, res_list)
   colnames(f_test.matrix)<-alpha.v
   # ---- Summaries ----
-  f_test.mean <- colMeans(f_test.matrix)
-  f_test.sd   <- apply(f_test.matrix, 2, sd)
+  f_test.mean <- base::colMeans(f_test.matrix)
+  f_test.sd   <- base::apply(f_test.matrix, 2, stats::sd)
   opt.alpha   <- alpha.v[which.min(f_test.mean)]
 
   list(opt.alpha = opt.alpha,

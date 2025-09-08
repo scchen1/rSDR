@@ -36,14 +36,19 @@ An object of class "optimal_alpha_cv" is returned. The returned value contains t
 Performs k-folds cross-validation for rSDR method and returns the corresponding optimal alpha.
 }
 \examples{
-library(fdm2id) #ionosphere data
-data(ionosphere)
-X<-as.matrix(ionosphere[,c(1:33)])
+\dontrun{
+library(future)
+library(future.apply)
+utils::data("ionosphere", package = "fdm2id")
+#' X<-as.matrix(ionosphere[,c(1:33)])
 Y<-ifelse(ionosphere[,34]=='b',0,1)
 Y<-matrix(Y,length(Y),1)
 set.seed(2435)
-# plan(multisession) will launch parallel workers running in the background to save running time. To shut down background workers launched this way, call plan(sequential)
-plan("multisession")
+# plan(multisession) will launch parallel workers running in the background
+# to save running time. To shut down background workers launched this way,
+#call plan(sequential)
+future::plan("multisession")
 opt_results<-optimal_alpha_cv(alpha.v=seq(0.2,0.7,by=0.1),X=X,Y=Y,d=3,kfolds=10)
 opt_results
+}
 }

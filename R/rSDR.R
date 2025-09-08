@@ -21,15 +21,18 @@
 #' @export
 #' @references
 #'  Huang, H. H., Yu, F., & Zhang, T. (2024). Robust sufficient dimension reduction via α-distance covariance. Journal of Nonparametric Statistics, 1–16. https://doi.org/10.1080/10485252.2024.2313137
+#'
+#' @importFrom stats cov dist
 #' @examples
-#' library(fdm2id) #ionosphere data
-#' data(ionosphere)
+#' \dontrun{
+#' utils::data("ionosphere", package = "fdm2id")
 #' X<-as.matrix(ionosphere[,c(1:33)])
 #' Y<-ifelse(ionosphere[,34]=='b',0,1)
 #' Y<-matrix(Y,length(Y),1)
 #' set.seed(2435)
 #' sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.3,maxiter=1000,tol=1e-7)
-rSDR <- function(X, Y, d, alpha,maxiter=1000,tol=1e-7) {
+#' }
+rSDR <- function(X, Y, d, alpha=0.5,maxiter=1000,tol=1e-7) {
 
   if (!is.matrix(X)){
     stop('X should be a matrix.')
@@ -53,11 +56,11 @@ rSDR <- function(X, Y, d, alpha,maxiter=1000,tol=1e-7) {
   }
 
   # Pairwise euclidean distance nxn for response Y
-  PDY <- as.matrix(dist(Y, method = "euclidean"))
+  PDY <- as.matrix(stats::dist(Y, method = "euclidean"))
   #update the power of euclidean distance
   KY <- PDY^alpha  # alpha = 1 for simplicity
   B <- KY - rowMeans(KY) - colMeans(KY) + mean(KY) #B_kl in equation (3)
-  N <- cov(X)
+  N <- stats::cov(X)
   N1 <- expm::sqrtm(N)
 
   # Standardize X
@@ -69,8 +72,7 @@ rSDR <- function(X, Y, d, alpha,maxiter=1000,tol=1e-7) {
   cost_store <- function(C, Z, B, alpha, store = list()) {
     ZC <- Z %*% C
     #ZC pairwise distance
-    PDZC <- as.matrix(dist(ZC))
-    #Q:why we only use the first term of Akl in equation (3)?
+    PDZC <- as.matrix(stats::dist(ZC))
     PDZC <- PDZC + diag(1, nrow(PDZC))
     f <- -mean((PDZC^alpha) * B)
     store$PDZC <- PDZC
@@ -128,8 +130,6 @@ rSDR <- function(X, Y, d, alpha,maxiter=1000,tol=1e-7) {
   f_value<-result$fval
 
   ##Since C=sigma_x^(0.5)*beta, beta=sigma_x^(-0.5)%*%C from equation (4)
-  #Should be double-checked which one is correct
-  #beta <- N1 %*% C_value
   beta <- solve(N1) %*% C_value
 
   projected_data <- X %*% beta  # This projects X onto the estimated SDR directions

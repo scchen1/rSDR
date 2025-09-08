@@ -1,21 +1,19 @@
-fun_2d_plot<-function(datin,colors,title.name,x.var='V1',y.var='V2',group.var='group',group.name='group',
-                      x.name="First SDR Direction",y.name="Second SDR Direction"){
 
-  datin$x<-datin[,x.var]
-  datin$y<-datin[,y.var]
-  datin$group<-datin[,group.var]
+#' @importFrom ggplot2 ggplot element_text rel
+fun_2d_plot<-function(datin,colors,title.name,group.name){
 
-  p2<-ggplot(datin, aes(x=V1, y=V2,color=group)) + geom_point(size=0.5)+
-    labs(x=x.name,y=y.name,color='Group',
+  p2<-ggplot2::ggplot(datin, ggplot2::aes(x=datin[,'V1'], y=datin[,'V2'],color=datin[,'group'])) +
+    ggplot2::geom_point(size=0.5)+
+    ggplot2::labs(x="First SDR Direction",y="Second SDR Direction",color='Group',
          title=title.name)+
-    theme_bw()+
-    theme(legend.direction = 'horizontal',
+    ggplot2::theme_bw()+
+    ggplot2::theme(legend.direction = 'horizontal',
           legend.position = 'top',
-          plot.title = element_text(size = rel(1)))
+          plot.title = ggplot2::element_text(size = ggplot2::rel(1)))
   if (is.null(colors)){
-    p2<-p2+scale_color_jama()
+    p2<-p2+ggsci::scale_color_jama()
   } else{
-    p2<-p2+scale_color_manual(values=colors)
+    p2<-p2+ggplot2::scale_color_manual(values=colors)
   }
   p2
 }

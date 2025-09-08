@@ -1,9 +1,12 @@
 Package: rSDR
 Title: Robust Sufficient Dimension Reduction with Alpha-Distance Covariance and Stiefel Manifold Learning
 Version: 1.0.2.0000
-Authors@R: 
-    person("Sheau-Chiann Chen","Hsin-Hsiung Bill Huang", "Shilin Zhao", "sheau-chiann.chen.1@vumc.org", role = c("aut", "cre"),
-           comment = c(ORCID = "0000-0002-5574-1434"))
+Authors@R: c(
+    person(given="Sheau-Chiann",family="Chen", email="sheau-chiann.chen.1@vumc.org", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-5574-1434")),
+    person(given="Shilin",family="Zhao", email="shilin.zhao.1@vumc.org",role = c("aut")),
+    person(given="Hsin-Hsiung Bill",family="Huang", email="hsin-hsiung.huang@ucf.edu",role = c("aut"))
+    )
 Description: A novel sufficient-dimension reduction (SDR) method is robust against outliers using alpha-distance covariance (dCov) in dimensionality reduction problems.
 License: GPL (>= 3)
 Encoding: UTF-8
@@ -11,14 +14,20 @@ Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2
 Imports: 
     expm,
-    future,
-    future.apply,
-    ggplot2,
     ManifoldOptim,
     methods,
     Rcpp,
-    rstiefel
+    rstiefel,
+    scatterplot3d,
+    future,
+    future.apply,
+    ggplot2,
+    ggsci
 Suggests: 
     knitr,
-    rmarkdown
+    rmarkdown,
+    Matrix,
+    RcppNumerical,
+    fdm2id
 VignetteBuilder: knitr
+Config/testthat/edition: 3

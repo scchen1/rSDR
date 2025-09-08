@@ -32,13 +32,14 @@ The returned value is an object of class "rSDR", containing the following compon
 Robust Sufficient Dimension Reduction with \eqn{\alpha}-Distance Covariance and Stiefel Manifold Learning for supervised dimension reduction.
 }
 \examples{
-library(fdm2id) #ionosphere data
-data(ionosphere)
+\dontrun{
+utils::data("ionosphere", package = "fdm2id")
 X<-as.matrix(ionosphere[,c(1:33)])
 Y<-ifelse(ionosphere[,34]=='b',0,1)
 Y<-matrix(Y,length(Y),1)
 set.seed(2435)
 sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.3,maxiter=1000,tol=1e-7)
+}
 }
 \references{
 Huang, H. H., Yu, F., & Zhang, T. (2024). Robust sufficient dimension reduction via α-distance covariance. Journal of Nonparametric Statistics, 1–16. https://doi.org/10.1080/10485252.2024.2313137

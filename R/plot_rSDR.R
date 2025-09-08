@@ -9,16 +9,23 @@
 #'
 #' @export
 #'
+#' @importFrom graphics pairs
+#' @importFrom scatterplot3d scatterplot3d
+#' @importFrom stats quantile
 #' @examples
-#' library(fdm2id) #ionosphere data
-#' data(ionosphere)
+#' \dontrun{
+#' utils::data("ionosphere", package = "fdm2id")
 #' X<-as.matrix(ionosphere[,c(1:33)])
 #' Y<-ifelse(ionosphere[,34]=='b',0,1)
 #' Y<-matrix(Y,length(Y),1)
+#' ionosphere$V35<-factor(ionosphere$V35,levels=c('b','g'),labels=c('Bad','Good'))
 #' set.seed(2435)
 #' sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.3,maxiter=1000,tol=1e-7)
-#' plot_rSDR(projected_data=sdr_result$projected_data,Y=ionosphere$V35,Y.name='group',colors=c("#374E55FF", "#DF8F44FF"))
-#'
+#' plot_rSDR(projected_data=sdr_result$projected_data,Y=ionosphere$V35,
+#' Y.name='group',colors=c("#374E55FF", "#DF8F44FF"))
+#' }
+
+
 plot_rSDR<- function(projected_data,Y,Y.name='group',colors=NULL) {
 
   if (length(unique(Y))<=4 & is.numeric(Y)){
@@ -40,7 +47,7 @@ plot_rSDR<- function(projected_data,Y,Y.name='group',colors=NULL) {
 
   if (!is.factor(Y)) {
     # If Y is continuous, discretize it into quantile bins to enable categorical coloring.
-    Y_factor <- cut(Y, breaks = quantile(Y, probs = seq(0, 1, 0.25), na.rm = TRUE), include.lowest = TRUE)
+    Y_factor <- base::cut(Y, breaks = stats::quantile(Y, probs = seq(0, 1, 0.25), na.rm = TRUE), include.lowest = TRUE)
     if (is.null(colors)){
       Y_col <- as.numeric(Y_factor)
       colors<-unique(Y_col)
@@ -62,11 +69,12 @@ plot_rSDR<- function(projected_data,Y,Y.name='group',colors=NULL) {
 
   if (d == 1) {
     # For d = 1, create a scatter plot of the projected data vs Y
-    plot(x=datin$V1, y=Y, xlab = "Projected Data", ylab = "Response",
+    base::plot(x=datin$V1, y=Y, xlab = "Projected Data", ylab = "Response",
          main = title.name,
          col = Y_col, pch = 16,cex.main=1)
   } else if (d == 2) {
-    fun_2d_plot(datin=datin,colors=colors,title.name=title.name) #here we will only need two values for colors
+    fun_2d_plot(datin=datin,colors=colors,title.name=title.name,group.name=Y.name)
+
   } else if (d == 3) {
     scatterplot3d::scatterplot3d(x=datin[,'V1'],y=datin[,'V2'],z=datin[,'V3'],pch = 16, color=Y_col,
                                  main=title.name,
@@ -75,7 +83,7 @@ plot_rSDR<- function(projected_data,Y,Y.name='group',colors=NULL) {
                                  zlab = "Third SDR Direction")
   } else {
     # For higher dimensions, use pairs plot or advise dimensionality reduction
-    pairs(as.data.frame(projected_data), col = Y_col, pch = 16,
+    graphics::pairs(as.data.frame(projected_data), col = Y_col, pch = 16,
           main = paste("Pairs Plot of SDR Projections (d=", d, ")", sep = ""))
   }
 

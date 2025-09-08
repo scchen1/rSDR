@@ -13,12 +13,13 @@ plot_alpha(opt_results)
 Plot for the mean with the standard deviation of cost function and alpha
 }
 \examples{
-library(fdm2id) #ionosphere data
-data(ionosphere)
+\dontrun{
+utils::data("ionosphere", package = "fdm2id")
 X<-as.matrix(ionosphere[,c(1:33)])
 Y<-ifelse(ionosphere[,34]=='b',0,1)
 Y<-matrix(Y,length(Y),1)
 set.seed(2435)
 opt_results<-optimal_alpha_cv(alpha.v=seq(0.2,0.7,by=0.1),X=X,Y=Y,d=3,kfolds=10)
 plot_alpha(opt_results=opt_results)
+}
 }
