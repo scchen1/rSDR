@@ -20,7 +20,7 @@
 #'
 #' @export
 #' @references
-#'  Huang, H. H., Yu, F., & Zhang, T. (2024). Robust sufficient dimension reduction via α-distance covariance. Journal of Nonparametric Statistics, 1–16. https://doi.org/10.1080/10485252.2024.2313137
+#'  Hsin-Hsiung Huang, Feng Yu & Teng Zhang (19 Feb 2024): Robust sufficient dimension reduction via α-distance covariance, Journal of Nonparametric Statistics, DOI:10.1080/10485252.2024.2313137
 #'
 #' @importFrom stats cov dist
 #' @examples

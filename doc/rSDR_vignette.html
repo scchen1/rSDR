@@ -343,23 +343,21 @@ Huang</h4>
 
 
 
-<div id="testing-the-rsdr-package" class="section level1">
-<h1>Testing the rSDR Package</h1>
+<div id="introduction" class="section level1">
+<h1>Introduction</h1>
 <p>This R Markdown document demonstrates the usage of the
-<code>rSDR</code> package for Robust Sufficient Dimension Reduction. The
-package is installed directly from either (1)
-devtools::install_github(“scchen1/rSDR”) or (2) a local zip file
-(<code>rSDR-main.zip</code>) downloaded from GitHub (<a href="https://github.com/scchen1/rSDR" class="uri">https://github.com/scchen1/rSDR</a>) to avoid dependency
-issues. We test its core functionality using the <code>ionosphere</code>
-dataset, including cross-validation, bootstrap methods for optimal alpha
-selection, and visualization of results for both 2 and 3 dimensions</p>
+<code>rSDR</code> package for Robust Sufficient Dimension Reduction
+(rSDR) using alpha-distance covariance and Stiefel manifold learning for
+estimation (Hsin-Hsiung Huang, Feng Yu &amp; Teng Zhang, 2024). We apply
+the method to <code>ionosphere</code> dataset, including
+cross-validation, bootstrap methods for optimal alpha selection, and
+visualization of results for both 2 and 3 dimensions</p>
 </div>
 <div id="setup" class="section level1">
 <h1>Setup</h1>
-<p>First, we ensure all CRAN dependencies are installed. Then, we
-install the <code>rSDR</code> package from the local
-<code>rSDR-main.zip</code> file. Download the zip file from <a href="https://github.com/scchen1/rSDR" class="uri">https://github.com/scchen1/rSDR</a> by clicking the green
-“Code” button and selecting “Download ZIP”.</p>
+<ul>
+<li>Load all packages required by rSDR package.</li>
+</ul>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co"># </span></span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="co"># # Load rSDR package</span></span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="co"># if (!requireNamespace(&quot;rSDR&quot;, quietly = TRUE)) {</span></span>
@@ -644,6 +642,12 @@ package, including:</p>
 <p>The package successfully processes the ionosphere dataset, optimizes
 the alpha parameter, and produces meaningful visualizations of the
 reduced dimensions.</p>
+</div>
+<div id="reference" class="section level1">
+<h1>Reference</h1>
+<p>Hsin-Hsiung Huang, Feng Yu &amp; Teng Zhang (19 Feb 2024): Robust
+sufficient dimension reduction via α-distance covariance, Journal of
+Nonparametric Statistics, <a href="DOI:10.1080/10485252.2024.2313137" class="uri">DOI:10.1080/10485252.2024.2313137</a></p>
 </div>
 
 

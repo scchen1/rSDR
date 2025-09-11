@@ -17,18 +17,16 @@ knitr::opts_chunk$set(
 
 
 
-# Testing the rSDR Package
+# Introduction
 
-This R Markdown document demonstrates the usage of the `rSDR` package for Robust Sufficient Dimension Reduction. The package is installed directly from either (1) devtools::install_github("scchen1/rSDR") or (2) a local zip file (`rSDR-main.zip`) downloaded from GitHub (https://github.com/scchen1/rSDR) to avoid dependency issues. We test its core functionality using the `ionosphere` dataset, including cross-validation, bootstrap methods for optimal alpha selection, and visualization of results for both 2 and 3 dimensions
+
+This R Markdown document demonstrates the usage of the `rSDR` package for Robust Sufficient Dimension Reduction (rSDR) using alpha-distance covariance and Stiefel manifold learning for estimation (Hsin-Hsiung Huang, Feng Yu & Teng Zhang, 2024). We apply the method to `ionosphere` dataset, including cross-validation, bootstrap methods for optimal alpha selection, and visualization of results for both 2 and 3 dimensions
 
 # Setup
 
-First, we ensure all CRAN dependencies are installed. Then, we install the `rSDR` package from the local `rSDR-main.zip` file. Download the zip file from https://github.com/scchen1/rSDR by clicking the green "Code" button and selecting "Download ZIP".
-
-
+ - Load all packages required by rSDR package.
 ```{r setup, include=FALSE, echo=FALSE}
-#Load packages inside the vignette
-#In the first chunk (often named “setup”)
+
 library(ManifoldOptim)
 library(Matrix)
 library(rstiefel)
@@ -238,3 +236,7 @@ This document tested the core functionality of the `rSDR` package, including:
 - Visualizing the results with `plot_alpha`, and `plot_rSDR`.
 
 The package successfully processes the ionosphere dataset, optimizes the alpha parameter, and produces meaningful visualizations of the reduced dimensions.
+
+# Reference
+
+Hsin-Hsiung Huang, Feng Yu & Teng Zhang (19 Feb 2024): Robust sufficient dimension reduction via α-distance covariance, Journal of Nonparametric Statistics, DOI:10.1080/10485252.2024.2313137

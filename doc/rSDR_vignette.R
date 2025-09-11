@@ -5,8 +5,7 @@ knitr::opts_chunk$set(
 )
 
 ## ----setup, include=FALSE, echo=FALSE-----------------------------------------
-#Load packages inside the vignette
-#In the first chunk (often named “setup”)
+
 library(ManifoldOptim)
 library(Matrix)
 library(rstiefel)
