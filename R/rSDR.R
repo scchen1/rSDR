@@ -1,6 +1,6 @@
 #' Robust Sufficient Dimension Reduction
 #' @description
-#' Robust Sufficient Dimension Reduction with \eqn{\alpha}-Distance Covariance and Stiefel Manifold Learning for supervised dimension reduction.
+#' Robust Sufficient Dimension Reduction with alpha-Distance Covariance and Stiefel Manifold Learning for supervised dimension reduction.
 #' @usage rSDR(X, Y, d, alpha=0.5,maxiter=1000,tol=1e-7)
 #' @param X an \eqn{n \times p} numeric matrix, where \eqn{n} is the number of observations and \eqn{p} is the number of variable.
 #' @param Y an \eqn{n \times k} numeric response matrix, where \eqn{k (\geq 1)} is the number of response variables.

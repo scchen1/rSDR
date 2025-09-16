@@ -1,5 +1,5 @@
 Package: rSDR
-Title: Robust Sufficient Dimension Reduction with Alpha-Distance Covariance and Stiefel Manifold Learning
+Title: Robust Sufficient Dimension Reduction with Alpha-Distance Covariance and Manifold-Learning
 Version: 1.0.2.0000
 Authors@R: c(
     person(given="Sheau-Chiann",family="Chen", email="sheau-chiann.chen.1@vumc.org", role = c("aut", "cre"),
@@ -7,7 +7,7 @@ Authors@R: c(
     person(given="Shilin",family="Zhao", email="shilin.zhao.1@vumc.org",role = c("aut")),
     person(given="Hsin-Hsiung Bill",family="Huang", email="hsin-hsiung.huang@ucf.edu",role = c("aut"))
     )
-Description: A novel sufficient-dimension reduction (SDR) method is robust against outliers using alpha-distance covariance (dCov) in dimensionality reduction problems.
+Description: A novel sufficient-dimension reduction method is robust against outliers using alpha-distance covariance in dimensionality reduction problems.
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

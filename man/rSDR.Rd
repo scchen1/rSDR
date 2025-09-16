@@ -29,7 +29,7 @@ The returned value is an object of class "rSDR", containing the following compon
 }
 }
 \description{
-Robust Sufficient Dimension Reduction with \eqn{\alpha}-Distance Covariance and Stiefel Manifold Learning for supervised dimension reduction.
+Robust Sufficient Dimension Reduction with alpha-Distance Covariance and Stiefel Manifold Learning for supervised dimension reduction.
 }
 \examples{
 \dontrun{
