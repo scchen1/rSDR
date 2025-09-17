@@ -1,6 +1,6 @@
 Package: rSDR
 Title: Robust Sufficient Dimension Reduction with Alpha-Distance Covariance and Manifold-Learning
-Version: 1.0.2.0000
+Version: 1.0.2.0
 Authors@R: c(
     person(given="Sheau-Chiann",family="Chen", email="sheau-chiann.chen.1@vumc.org", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-5574-1434")),
