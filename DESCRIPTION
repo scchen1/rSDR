@@ -4,8 +4,8 @@ Version: 1.0.2.0
 Authors@R: c(
     person(given="Sheau-Chiann",family="Chen", email="sheau-chiann.chen.1@vumc.org", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-5574-1434")),
-    person(given="Shilin",family="Zhao", email="shilin.zhao.1@vumc.org",role = c("aut")),
-    person(given="Hsin-Hsiung Bill",family="Huang", email="hsin-hsiung.huang@ucf.edu",role = c("aut"))
+    person(given="Shilin",family="Zhao", email="shilin.zhao.1@vumc.org",role = "aut"),
+    person(given="Hsin-Hsiung Bill",family="Huang", email="hsin-hsiung.huang@ucf.edu",role = "aut")
     )
 Description: A novel sufficient-dimension reduction method is robust against outliers using alpha-distance covariance in dimensionality reduction problems.
 License: GPL (>= 3)
