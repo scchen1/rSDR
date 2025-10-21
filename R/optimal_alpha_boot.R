@@ -27,7 +27,6 @@
 #' @importFrom future.apply future_sapply future_lapply
 #'
 #' @examples
-#' \dontrun{
 #' library(ManifoldOptim)
 #' library(rSDR)
 #' library(future)
@@ -37,13 +36,18 @@
 #' Y<-ifelse(ionosphere[,34]=='b',0,1)
 #' Y<-matrix(Y,length(Y),1)
 #' set.seed(2435)
-#' # plan(multisession) will launch parallel workers running in the background
-#' # to save running time. To shut down background workers launched this way,
-#' # call plan(sequential)
-#' future::plan("multisession")
-#' opt_results<-optimal_alpha_boot(alpha.v=seq(0.2,0.7,by=0.1),X=X,Y=Y,d=30,R=10)
+#' #' # plan(multisession) will launch parallel workers running in the background
+#' # to save running time. To shut down background workers launched this way, call
+#' # plan(sequential)
+#' # use all local cores except one
+#' # future::plan(future::multisession, workers = future::availableCores() - 1)
+#' # use 2 cores for parallel
+#' \donttest{
+#' future::plan("multisession", workers = 2)
+#' opt_results<-optimal_alpha_boot(alpha.v=c(0.3,0.5,0.7),X=X,Y=Y,d=3,R=5)
 #' opt_results
 #' }
+#'
 optimal_alpha_boot<-function(alpha.v=c(0.2,0.3,0.5,0.6, 0.7),X,Y,d=3,R=30,maxiter=1000,tol=1e-7){
   # ---- Setup & input hygiene ----
   if (is.matrix(X)==FALSE) stop("X must be a matrix.")
@@ -52,7 +56,7 @@ optimal_alpha_boot<-function(alpha.v=c(0.2,0.3,0.5,0.6, 0.7),X,Y,d=3,R=30,maxite
 
   alpha.l<-length(alpha.v)
 
-  cat('This will take a few seconds or minutes to get the results.')
+  message('This will take a few seconds or minutes to get the results.')
 
   boot_worker<-function(i,...){
     j <- sample.int(n, size = n, replace = TRUE)

@@ -24,7 +24,7 @@
 #'
 #' @importFrom stats cov dist
 #' @examples
-#' \dontrun{
+#'
 #' library(ManifoldOptim)
 #' library(rSDR)
 #' utils::data("ionosphere", package = "fdm2id")
@@ -33,7 +33,7 @@
 #' Y<-matrix(Y,length(Y),1)
 #' set.seed(2435)
 #' sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.3,maxiter=1000,tol=1e-7)
-#' }
+#'
 rSDR <- function(X, Y, d, alpha=0.5,maxiter=1000,tol=1e-7) {
 
   if (!is.matrix(X)){

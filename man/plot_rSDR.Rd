@@ -15,11 +15,14 @@ plot_rSDR(projected_data,Y,Y.name,colors=NULL)
 
 \item{colors}{Assign specific colors to each level of the response variable.}
 }
+\value{
+No return value, visualizing reduced-dimensional data using 1D, 2D, or 3D projections. When the reduced dimension exceeds three, pairwise scatter plots are automatically generated.
+}
 \description{
 Function for plotting of projected_data from rSDR results.
 }
 \examples{
-\dontrun{
+
 library(ManifoldOptim)
 library(rSDR)
 utils::data("ionosphere", package = "fdm2id")
@@ -31,5 +34,5 @@ set.seed(2435)
 sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.3,maxiter=1000,tol=1e-7)
 plot_rSDR(projected_data=sdr_result$projected_data,Y=ionosphere$V35,
 Y.name='group',colors=c("#374E55FF", "#DF8F44FF"))
-}
+
 }

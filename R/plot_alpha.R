@@ -3,12 +3,12 @@
 #' Plot for the mean with the standard deviation of cost function and alpha
 #' @usage plot_alpha(opt_results)
 #' @param opt_results opt_results is from either \code{\link[rSDR]{optimal_alpha_boot}} or \code{\link[rSDR]{optimal_alpha_cv}}
-#'
+#' @returns No return value, showing the mean and standard deviation of cost function for each alpha value.
 #' @export
 #' @importFrom ggplot2 ggplot aes labs theme_classic theme rel element_text geom_pointrange
 #'
 #' @examples
-#' \dontrun{
+#'
 #' library(ManifoldOptim)
 #' library(rSDR)
 #' utils::data("ionosphere", package = "fdm2id")
@@ -16,7 +16,15 @@
 #' Y<-ifelse(ionosphere[,34]=='b',0,1)
 #' Y<-matrix(Y,length(Y),1)
 #' set.seed(2435)
-#' opt_results<-optimal_alpha_cv(alpha.v=seq(0.2,0.7,by=0.1),X=X,Y=Y,d=3,kfolds=10)
+#' # plan(multisession) will launch parallel workers running in the background
+#' # to save running time. To shut down background workers launched this way, call
+#' # plan(sequential)
+#' # use all local cores except one
+#' # future::plan(future::multisession, workers = future::availableCores() - 1)
+#' # use 2 cores for parallel
+#' \donttest{
+#' future::plan("multisession", workers = 2)
+#' opt_results<-optimal_alpha_cv(alpha.v=c(0.3, 0.5, 0.7),X=X,Y=Y,d=3,kfolds=10)
 #' plot_alpha(opt_results=opt_results)
 #' }
 plot_alpha<-function(opt_results){

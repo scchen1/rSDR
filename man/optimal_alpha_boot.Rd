@@ -36,7 +36,6 @@ An object of class "optimal_alpha_boot" is returned. The returned value contains
 Perform R bootstrap replications of the cost function in rSDR method and return the corresponding optimal alpha.
 }
 \examples{
-\dontrun{
 library(ManifoldOptim)
 library(rSDR)
 library(future)
@@ -46,11 +45,16 @@ X<-as.matrix(ionosphere[,c(1:33)])
 Y<-ifelse(ionosphere[,34]=='b',0,1)
 Y<-matrix(Y,length(Y),1)
 set.seed(2435)
-# plan(multisession) will launch parallel workers running in the background
-# to save running time. To shut down background workers launched this way,
-# call plan(sequential)
-future::plan("multisession")
-opt_results<-optimal_alpha_boot(alpha.v=seq(0.2,0.7,by=0.1),X=X,Y=Y,d=30,R=10)
+#' # plan(multisession) will launch parallel workers running in the background
+# to save running time. To shut down background workers launched this way, call
+# plan(sequential)
+# use all local cores except one
+# future::plan(future::multisession, workers = future::availableCores() - 1)
+# use 2 cores for parallel
+\donttest{
+future::plan("multisession", workers = 2)
+opt_results<-optimal_alpha_boot(alpha.v=c(0.3,0.5,0.7),X=X,Y=Y,d=3,R=5)
 opt_results
 }
+
 }

@@ -6,14 +6,14 @@
 #' @param Y an \eqn{n \times 1} numeric matrix.
 #' @param Y.name label for y-axis
 #' @param colors Assign specific colors to each level of the response variable.
-#'
+#' @return No return value, visualizing reduced-dimensional data using 1D, 2D, or 3D projections. When the reduced dimension exceeds three, pairwise scatter plots are automatically generated.
 #' @export
 #'
 #' @importFrom graphics pairs
 #' @importFrom scatterplot3d scatterplot3d
 #' @importFrom stats quantile
 #' @examples
-#' \dontrun{
+#'
 #' library(ManifoldOptim)
 #' library(rSDR)
 #' utils::data("ionosphere", package = "fdm2id")
@@ -25,7 +25,7 @@
 #' sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.3,maxiter=1000,tol=1e-7)
 #' plot_rSDR(projected_data=sdr_result$projected_data,Y=ionosphere$V35,
 #' Y.name='group',colors=c("#374E55FF", "#DF8F44FF"))
-#' }
+#'
 
 
 plot_rSDR<- function(projected_data,Y,Y.name='group',colors=NULL) {
