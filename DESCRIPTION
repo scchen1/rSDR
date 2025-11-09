@@ -1,6 +1,6 @@
 Package: rSDR
 Title: Robust Sufficient Dimension Reduction
-Version: 1.0.2.1
+Version: 1.0.3.0
 Authors@R: c(
     person(given="Sheau-Chiann",family="Chen", email="sheau-chiann.chen.1@vumc.org", role = c("aut", "cre"),
            comment = c(ORCID= "0000-0002-5574-1434")),
@@ -8,13 +8,12 @@ Authors@R: c(
     person(given="Hsin-Hsiung Bill",family="Huang", email="hsin-hsiung.huang@ucf.edu",role = "aut",
     comment = c(ORCID = "0000-0001-7150-7229"))
     )
-Description: A novel sufficient-dimension reduction method is robust against outliers using alpha-distance covariance and manifold-learning in dimensionality reduction problems. Please refer Huang, H.-H., Yu, F., & Zhang, T. (2024) <doi:10.1080/10485252.2024.2313137> for the details.
+Description: A novel sufficient-dimension reduction method is robust against outliers using alpha-distance covariance and manifold-learning in dimensionality reduction problems. Please refer Hsin-Hsiung Huang, Feng Yu & Teng Zhang (2024) <doi:10.1080/10485252.2024.2313137> for the details.
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
+RoxygenNote: 7.3.3
 Imports: 
-    expm,
     ManifoldOptim,
     methods,
     Rcpp,
@@ -25,6 +24,7 @@ Imports:
     ggplot2,
     ggsci
 Suggests: 
+    expm,
     knitr,
     rmarkdown,
     Matrix,

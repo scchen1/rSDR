@@ -31,8 +31,9 @@ Y<-ifelse(ionosphere[,34]=='b',0,1)
 Y<-matrix(Y,length(Y),1)
 ionosphere$V35<-factor(ionosphere$V35,levels=c('b','g'),labels=c('Bad','Good'))
 set.seed(2435)
+\donttest{
 sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.3,maxiter=1000,tol=1e-7)
 plot_rSDR(projected_data=sdr_result$projected_data,Y=ionosphere$V35,
 Y.name='group',colors=c("#374E55FF", "#DF8F44FF"))
-
+}
 }
