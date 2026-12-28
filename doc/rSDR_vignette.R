@@ -16,22 +16,6 @@ library(future) #parallel
 library(future.apply) #parallel
 library(fdm2id) #ionosphere dataset
 
-## ----echo=TRUE----------------------------------------------------------------
-#
-# # Load rSDR package
-# if (!requireNamespace("rSDR", quietly = TRUE)) {
-#   if (!requireNamespace("devtools", quietly = TRUE)){   install.packages("devtools")
-# }
-#   library(devtools)
-#   devtools::install_github("scchen1/rSDR")
-#   # or
-#
-#   #a local zip file (`rSDR-main.zip`) downloaded from GitHub
-#   #devtools::install_local(path='yourpath/rSDR-main.zip')
-# }
-
-
-
 ## ----ionosphere, echo=TRUE----------------------------------------------------
 #Load ionosphere data in fdm2id package
 utils::data("ionosphere", package = "fdm2id")
@@ -45,7 +29,7 @@ Y<-matrix(Y,length(Y),1)
 Y.factor<-factor(ionosphere$V35,levels=c('b','g'),labels=c('Bad','Good'))
 
 ## ----echo=TRUE----------------------------------------------------------------
-set.seed(2435)
+set.seed(135)
 sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.3,maxiter=1000,tol=1e-7)
 
 
@@ -64,7 +48,7 @@ head(sdr_result$beta)
 head(sdr_result$projected_data)
 
 
-## ----echo=TRUE,fig.height=3,fig.width=4, fig.cap='Plot for 3-dimensional reduction using rSDR'----
+## ----echo=TRUE,fig.height=5,fig.width=5, fig.cap='Plot for 3-dimensional reduction using rSDR'----
 #Plot for 3-dimensional reduction using rSDR
 
 plot_rSDR(projected_data=sdr_result$projected_data,Y=Y.factor,Y.name='group',colors=c("#374E55FF", "#DF8F44FF"))
@@ -78,9 +62,8 @@ plot_rSDR(projected_data=sdr_result$projected_data,Y=Y.factor,Y.name='group',col
 # future::plan(future::multisession, workers = future::availableCores() - 1)
 # use 2 cores for parallel
 future::plan("multisession", workers = 2)
-set.seed(2435)
-opt_results<-optimal_alpha_cv( alpha.v=c(0.3, 0.5, 0.7),X=X,Y=Y,d=3,kfolds=10)
-#opt_results<-optimal_alpha_cv(alpha.v=c(0.3, 0.4, 0.5, 0.6, 0.7),X=X,Y=Y,d=3,kfolds=10)
+set.seed(135)
+opt_results<-optimal_alpha_cv( alpha.v=c(0.3, 0.5, 0.7),X=X,Y=Y,d=3,kfolds=5)
 
 # Optimal alpha using cross validation
 opt_results$opt.alpha
@@ -111,7 +94,7 @@ plot_alpha(opt_results=opt_results)
 # future::plan(future::multisession, workers = future::availableCores() - 1)
 # use 2 cores for parallel
 future::plan("multisession", workers = 2)
-set.seed(2435)
+set.seed(135)
 opt_results<-optimal_alpha_boot(alpha.v=c(0.3,0.5, 0.7),X=X,Y=Y,d=3,R=10)
 #opt_results<-optimal_alpha_boot(alpha.v=c(0.3,0.4,0.5,0.6, 0.7),X=X,Y=Y,d=3,R=50)
 
@@ -139,7 +122,7 @@ plot_alpha(opt_results=opt_results)
 
 
 ## -----------------------------------------------------------------------------
-set.seed(2435)
+set.seed(135)
 sdr_result<-rSDR(X=X, Y=Y, d=2, alpha=0.3,maxiter=1000,tol=1e-7)
 
 # An optimal of C is obtained by maximizing the target function using ManifoldOptim method
