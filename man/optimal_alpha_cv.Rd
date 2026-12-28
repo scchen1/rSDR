@@ -4,7 +4,15 @@
 \alias{optimal_alpha_cv}
 \title{The optimal alpha for rSDR via cross-validation}
 \usage{
-optimal_alpha_cv(alpha.v,X,Y,d,kfolds=10,maxiter=1000,tol=1e-7)
+optimal_alpha_cv(
+  alpha.v = c(0.3, 0.4, 0.5, 0.6, 0.7),
+  X,
+  Y,
+  d = 3,
+  kfolds = 10,
+  maxiter = 1000,
+  tol = 1e-07
+)
 }
 \arguments{
 \item{alpha.v}{user-supplied alpha sequence. The default is alpha.v=c(0.3,0.4,0.5,0.6,0.7).}
@@ -55,5 +63,6 @@ set.seed(2435)
 future::plan("multisession", workers = 2)
 opt_results<-optimal_alpha_cv(alpha.v=c(0.3, 0.5, 0.7),X=X,Y=Y,d=3,kfolds=5)
 opt_results
+future::plan(future::sequential)
 }
 }

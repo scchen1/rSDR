@@ -1,7 +1,6 @@
 #' The optimal alpha for rSDR via cross-validation
 #' @description
 #' Performs k-folds cross-validation for rSDR method and returns the corresponding optimal alpha.
-#' @usage optimal_alpha_cv(alpha.v,X,Y,d,kfolds=10,maxiter=1000,tol=1e-7)
 #' @param alpha.v user-supplied alpha sequence. The default is alpha.v=c(0.3,0.4,0.5,0.6,0.7).
 #' @param X an \eqn{n \times p} numeric matrix, where \eqn{n} is the number of observations and \eqn{p} is the number of variable.
 #' @param Y an \eqn{n \times k} numeric response matrix, where \eqn{k (\geq 1)} is the number of response variables.
@@ -23,7 +22,7 @@
 #'
 #' @export
 #'
-#' @importFrom future plan
+#' @importFrom future plan sequential
 #' @importFrom future.apply future_sapply future_lapply
 #'
 #' @examples
@@ -46,6 +45,7 @@
 #' future::plan("multisession", workers = 2)
 #' opt_results<-optimal_alpha_cv(alpha.v=c(0.3, 0.5, 0.7),X=X,Y=Y,d=3,kfolds=5)
 #' opt_results
+#' future::plan(future::sequential)
 #' }
 optimal_alpha_cv <- function(alpha.v=c(0.3,0.4,0.5,0.6,0.7), X, Y, d=3, kfolds = 10,
                              maxiter = 1000, tol = 1e-7

@@ -1,15 +1,16 @@
 #' Projected data plotting
 #' @description
 #' Function for plotting of projected_data from rSDR results.
-#' @usage plot_rSDR(projected_data,Y,Y.name,colors=NULL)
 #' @param projected_data projected data from rSDR results.
 #' @param Y an \eqn{n \times 1} numeric matrix.
 #' @param Y.name label for y-axis
 #' @param colors Assign specific colors to each level of the response variable.
+#' @param legend.pos Assign legend location in the plot, including 'bottomright', 'bottom', 'bottomleft', 'left', 'topleft','top','topright', 'right','center'.
 #' @return No return value, visualizing reduced-dimensional data using 1D, 2D, or 3D projections. When the reduced dimension exceeds three, pairwise scatter plots are automatically generated.
 #' @export
 #'
 #' @importFrom graphics pairs
+#' @importFrom graphics legend
 #' @importFrom scatterplot3d scatterplot3d
 #' @importFrom stats quantile
 #' @examples
@@ -25,11 +26,11 @@
 #' \donttest{
 #' sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.3,maxiter=1000,tol=1e-7)
 #' plot_rSDR(projected_data=sdr_result$projected_data,Y=ionosphere$V35,
-#' Y.name='group',colors=c("#374E55FF", "#DF8F44FF"))
+#' Y.name='group',colors=c("#374E55FF", "#DF8F44FF"),legend.pos='topleft')
 #'}
 
-
-plot_rSDR<- function(projected_data,Y,Y.name='group',colors=NULL) {
+plot_rSDR<- function(projected_data,Y,Y.name='group',colors=NULL,
+                     legend.pos='topleft') {
 
   if (length(unique(Y))<=4 & is.numeric(Y)){
     stop('Y should be a factor.')
@@ -75,8 +76,10 @@ plot_rSDR<- function(projected_data,Y,Y.name='group',colors=NULL) {
     base::plot(x=datin$V1, y=Y, xlab = "Projected Data", ylab = "Response",
          main = title.name,
          col = Y_col, pch = 16,cex.main=1)
+    graphics::legend(legend.pos,text.col=colors,bty= "n",legend=legend_labels,cex=0.9,text.font = 2)
+
   } else if (d == 2) {
-    fun_2d_plot(datin=datin,colors=colors,title.name=title.name,group.name=Y.name)
+    fun_2d_plot(datin=datin,colors=colors,title.name=title.name,group.name=Y.name,legend.pos=legend.pos)
 
   } else if (d == 3) {
     scatterplot3d::scatterplot3d(x=datin[,'V1'],y=datin[,'V2'],z=datin[,'V3'],pch = 16, color=Y_col,
@@ -84,6 +87,8 @@ plot_rSDR<- function(projected_data,Y,Y.name='group',colors=NULL) {
                                  xlab = "First SDR Direction",
                                  ylab = "Second SDR Direction",
                                  zlab = "Third SDR Direction")
+    graphics::legend(legend.pos,text.col=colors,bty= "n",legend=legend_labels,cex=0.9,text.font = 2)
+
   } else {
     # For higher dimensions, use pairs plot or advise dimensionality reduction
     graphics::pairs(as.data.frame(projected_data), col = Y_col, pch = 16,

@@ -17,8 +17,7 @@ knitr::opts_chunk$set(
 
 # Introduction
 
-
-This R Markdown document demonstrates the usage of the `rSDR` package for Robust Sufficient Dimension Reduction (rSDR) using alpha-distance covariance and Stiefel manifold learning for estimation (Hsin-Hsiung Huang, Feng Yu & Teng Zhang, 2024). We apply the method to `ionosphere` dataset, including cross-validation, bootstrap methods for optimal alpha selection, and visualization of results for both 2 and 3 dimensions.
+This R Markdown document demonstrates the usage of the `rSDR` package for Robust Sufficient Dimension Reduction (rSDR) using alpha-distance covariance and Stiefel manifold learning for estimation (Hsin-Hsiung Huang, Feng Yu & Teng Zhang, 2025). We apply the method to `ionosphere` dataset, including cross-validation, bootstrap methods for optimal alpha selection, and visualization of results for both 2 and 3 dimensions.
 
 # Setup
 
@@ -37,22 +36,7 @@ library(fdm2id) #ionosphere dataset
 ```
 
 
-```{r, echo=TRUE}
-#
-# # Load rSDR package
-# if (!requireNamespace("rSDR", quietly = TRUE)) {
-#   if (!requireNamespace("devtools", quietly = TRUE)){   install.packages("devtools")
-# }
-#   library(devtools)
-#   devtools::install_github("scchen1/rSDR")
-#   # or
-#
-#   #a local zip file (`rSDR-main.zip`) downloaded from GitHub
-#   #devtools::install_local(path='yourpath/rSDR-main.zip')
-# }
 
-
-```
 
 # Data Preparation
 
@@ -87,7 +71,7 @@ Y.factor<-factor(ionosphere$V35,levels=c('b','g'),labels=c('Bad','Good'))
 ## Example: 3-Dimensional Reduction
 
 ```{r, echo=TRUE}
-set.seed(2435)
+set.seed(135)
 sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.3,maxiter=1000,tol=1e-7)
 
 
@@ -109,7 +93,7 @@ head(sdr_result$projected_data)
 
 ## Visualizing the 3D Projected Data
 
-```{r, echo=TRUE,fig.height=3,fig.width=4, fig.cap='Plot for 3-dimensional reduction using rSDR'}
+```{r, echo=TRUE,fig.height=5,fig.width=5, fig.cap='Plot for 3-dimensional reduction using rSDR'}
 #Plot for 3-dimensional reduction using rSDR
 
 plot_rSDR(projected_data=sdr_result$projected_data,Y=Y.factor,Y.name='group',colors=c("#374E55FF", "#DF8F44FF"))
@@ -132,7 +116,7 @@ plot_rSDR(projected_data=sdr_result$projected_data,Y=Y.factor,Y.name='group',col
 # future::plan(future::multisession, workers = future::availableCores() - 1)
 # use 2 cores for parallel
 future::plan("multisession", workers = 2)
-set.seed(2435)
+set.seed(135)
 opt_results<-optimal_alpha_cv( alpha.v=c(0.3, 0.5, 0.7),X=X,Y=Y,d=3,kfolds=5)
 
 # Optimal alpha using cross validation
@@ -174,7 +158,7 @@ plot_alpha(opt_results=opt_results)
 # future::plan(future::multisession, workers = future::availableCores() - 1)
 # use 2 cores for parallel
 future::plan("multisession", workers = 2)
-set.seed(2435)
+set.seed(135)
 opt_results<-optimal_alpha_boot(alpha.v=c(0.3,0.5, 0.7),X=X,Y=Y,d=3,R=10)
 #opt_results<-optimal_alpha_boot(alpha.v=c(0.3,0.4,0.5,0.6, 0.7),X=X,Y=Y,d=3,R=50)
 
@@ -206,7 +190,7 @@ plot_alpha(opt_results=opt_results)
 
 ## Example: 2-Dimensional Reduction and Plotting
 ```{r}
-set.seed(2435)
+set.seed(135)
 sdr_result<-rSDR(X=X, Y=Y, d=2, alpha=0.3,maxiter=1000,tol=1e-7)
 
 # An optimal of C is obtained by maximizing the target function using ManifoldOptim method
@@ -243,4 +227,4 @@ The package successfully processes the ionosphere dataset, optimizes the alpha p
 
 # Reference
 
-Hsin-Hsiung Huang, Feng Yu & Teng Zhang (19 Feb 2024): Robust sufficient dimension reduction via α-distance covariance, Journal of Nonparametric Statistics, DOI:10.1080/10485252.2024.2313137
+Huang, Hsin-Hsiung, Yu, Feng, & Zhang, Teng. (2025). Robust sufficient dimension reduction via α-distance covariance. Journal of Nonparametric Statistics, 37(4), 796–811. https://doi.org/10.1080/10485252.2024.2313137

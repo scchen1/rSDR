@@ -4,7 +4,15 @@
 \alias{optimal_alpha_boot}
 \title{The optimal alpha for rSDR via bootstrap resampling}
 \usage{
-optimal_alpha_boot(alpha.v,X,Y,d,R,maxiter=1000,tol=1e-7)
+optimal_alpha_boot(
+  alpha.v = c(0.3, 0.5, 0.7),
+  X,
+  Y,
+  d = 3,
+  R = 30,
+  maxiter = 1000,
+  tol = 1e-07
+)
 }
 \arguments{
 \item{alpha.v}{user-supplied alpha sequence. The default is alpha.v=c(0.3,0.4,0.5,0.6,0.7).}
@@ -55,7 +63,7 @@ set.seed(2435)
 future::plan("multisession", workers = 2)
 opt_results<-optimal_alpha_boot(alpha.v=c(0.3,0.5,0.7),X=X,Y=Y,d=3,R=5)
 opt_results
-future::plan(sequential)
+future::plan(future::sequential)
 }
 
 }

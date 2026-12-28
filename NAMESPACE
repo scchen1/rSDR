@@ -5,19 +5,31 @@ export(optimal_alpha_cv)
 export(plot_alpha)
 export(plot_rSDR)
 export(rSDR)
-importFrom(future,plan)
-importFrom(future.apply,future_lapply)
-importFrom(future.apply,future_sapply)
-importFrom(ggplot2,aes)
-importFrom(ggplot2,element_text)
-importFrom(ggplot2,geom_pointrange)
-importFrom(ggplot2,ggplot)
-importFrom(ggplot2,labs)
-importFrom(ggplot2,rel)
-importFrom(ggplot2,theme)
-importFrom(ggplot2,theme_classic)
-importFrom(graphics,pairs)
+importFrom(future,
+  plan,
+  sequential
+)
+importFrom(future.apply,
+  future_lapply,
+  future_sapply
+)
+importFrom(ggplot2,
+  aes,
+  element_text,
+  geom_pointrange,
+  ggplot,
+  labs,
+  rel,
+  theme,
+  theme_classic
+)
+importFrom(graphics,
+  legend,
+  pairs
+)
 importFrom(scatterplot3d,scatterplot3d)
-importFrom(stats,cov)
-importFrom(stats,dist)
-importFrom(stats,quantile)
+importFrom(stats,
+  cov,
+  dist,
+  quantile
+)

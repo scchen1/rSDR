@@ -1,7 +1,6 @@
 #' The optimal alpha for rSDR via bootstrap resampling
 #' @description
 #' Perform R bootstrap replications of the cost function in rSDR method and return the corresponding optimal alpha.
-#' @usage optimal_alpha_boot(alpha.v,X,Y,d,R,maxiter=1000,tol=1e-7)
 #' @param alpha.v user-supplied alpha sequence. The default is alpha.v=c(0.3,0.4,0.5,0.6,0.7).
 #' @param X an \eqn{n \times p} numeric matrix, where \eqn{n} is the number of observations and \eqn{p} is the number of variable.
 #' @param Y an \eqn{n \times k} numeric response matrix, where \eqn{k (\geq 1)} is the number of response variables.
@@ -46,7 +45,7 @@
 #' future::plan("multisession", workers = 2)
 #' opt_results<-optimal_alpha_boot(alpha.v=c(0.3,0.5,0.7),X=X,Y=Y,d=3,R=5)
 #' opt_results
-#' future::plan(sequential)
+#' future::plan(future::sequential)
 #' }
 #'
 optimal_alpha_boot<-function(alpha.v=c(0.3,0.5, 0.7),X,Y,d=3,R=30,maxiter=1000,tol=1e-7){

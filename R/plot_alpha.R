@@ -1,12 +1,11 @@
 #' Plot for the optimal alpha
 #' @description
 #' Plot for the mean with the standard deviation of cost function and alpha
-#' @usage plot_alpha(opt_results)
 #' @param opt_results opt_results is from either \code{\link[rSDR]{optimal_alpha_boot}} or \code{\link[rSDR]{optimal_alpha_cv}}
 #' @returns No return value, showing the mean and standard deviation of cost function for each alpha value.
 #' @export
 #' @importFrom ggplot2 ggplot aes labs theme_classic theme rel element_text geom_pointrange
-#'
+#' @importFrom future plan sequential
 #' @examples
 #'
 #' library(ManifoldOptim)
@@ -26,6 +25,7 @@
 #' future::plan("multisession", workers = 2)
 #' opt_results<-optimal_alpha_cv(alpha.v=c(0.3, 0.5, 0.7),X=X,Y=Y,d=3,kfolds=10)
 #' plot_alpha(opt_results=opt_results)
+#' future::plan(future::sequential)
 #' }
 plot_alpha<-function(opt_results){
   alpha.value=as.numeric(colnames(opt_results$f_test))

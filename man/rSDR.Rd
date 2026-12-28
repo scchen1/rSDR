@@ -4,7 +4,7 @@
 \alias{rSDR}
 \title{Robust Sufficient Dimension Reduction}
 \usage{
-rSDR(X, Y, d, alpha=0.5,maxiter=1000,tol=1e-7)
+rSDR(X, Y, d, alpha = 0.5, maxiter = 1000, tol = 1e-07)
 }
 \arguments{
 \item{X}{an \eqn{n \times p} numeric matrix, where \eqn{n} is the number of observations and \eqn{p} is the number of variable.}
@@ -39,7 +39,7 @@ utils::data("ionosphere", package = "fdm2id")
 X<-as.matrix(ionosphere[,c(1:33)])
 Y<-ifelse(ionosphere[,34]=='b',0,1)
 Y<-matrix(Y,length(Y),1)
-set.seed(2435)
+set.seed(135)
 \donttest{
 sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.3,maxiter=1000,tol=1e-7)
 }

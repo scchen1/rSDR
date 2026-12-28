@@ -4,7 +4,13 @@
 \alias{plot_rSDR}
 \title{Projected data plotting}
 \usage{
-plot_rSDR(projected_data,Y,Y.name,colors=NULL)
+plot_rSDR(
+  projected_data,
+  Y,
+  Y.name = "group",
+  colors = NULL,
+  legend.pos = "topleft"
+)
 }
 \arguments{
 \item{projected_data}{projected data from rSDR results.}
@@ -14,6 +20,8 @@ plot_rSDR(projected_data,Y,Y.name,colors=NULL)
 \item{Y.name}{label for y-axis}
 
 \item{colors}{Assign specific colors to each level of the response variable.}
+
+\item{legend.pos}{Assign legend location in the plot, including 'bottomright', 'bottom', 'bottomleft', 'left', 'topleft','top','topright', 'right','center'.}
 }
 \value{
 No return value, visualizing reduced-dimensional data using 1D, 2D, or 3D projections. When the reduced dimension exceeds three, pairwise scatter plots are automatically generated.
@@ -34,6 +42,6 @@ set.seed(2435)
 \donttest{
 sdr_result<-rSDR(X=X, Y=Y, d=3, alpha=0.3,maxiter=1000,tol=1e-7)
 plot_rSDR(projected_data=sdr_result$projected_data,Y=ionosphere$V35,
-Y.name='group',colors=c("#374E55FF", "#DF8F44FF"))
+Y.name='group',colors=c("#374E55FF", "#DF8F44FF"),legend.pos='topleft')
 }
 }
