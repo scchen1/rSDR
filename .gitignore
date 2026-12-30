@@ -6,7 +6,4 @@
 .httr-oauth
 .quarto
 *.Rproj
-
-
-/doc/
 /Meta/

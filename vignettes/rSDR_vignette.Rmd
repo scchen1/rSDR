@@ -1,12 +1,21 @@
 ---
 title: "rSDR_vignette"
-date: "`r Sys.Date()`"
+date: "<small>`r Sys.Date()`</small>"
+author: 
+- Sheau-Chiann Chen^1^, Shilin Zhao^1^, Qi Liu^1^, Rachelle L Crescenzi^2^, Yu Shyr^1^, Hsin-Hsiung Huang^3^
+
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{rSDR_vignette}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
+
+^1^ Department of Biostatistics, Vanderbilt University Medical Center, Nashville, TN 37203, United States
+
+^2^ Department of Radiology and Medical Imaging, University of Virginia, Charlottesville, VA 22908, United States
+
+^3^ School of Data, Mathematical, and Statistical Sciences, University of Central Florida, Orlando, FL, United States
 
 **Package version:** `r as.character(packageVersion("rSDR"))`
 ```{r, include = FALSE}
